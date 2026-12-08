@@ -291,6 +291,7 @@ are mixed with `color-mix()`, which sets the floor: without it the dial still la
 
 ## Notes
 
-* The package name `circular-dial-calendar` is a placeholder — rename it before publishing.
+* Published on npm as `circular-dial-calendar`, unscoped; `src/` is the whole runtime and there is
+  nothing to build before it works.
 * Dates are handled in local time throughout; no UTC shifting, no timezone surprises at midnight.
 * MIT, like the gist it came from.
