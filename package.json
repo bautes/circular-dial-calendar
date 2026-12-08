@@ -1,0 +1,62 @@
+{
+  "name": "circular-dial-calendar",
+  "version": "0.1.0",
+  "description": "Concentric CSS date wheels that spin like a safe dial, with a readout box and a JS event for every date that passes it.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./styles.css": "./src/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./src/styles.css"
+  ],
+  "scripts": {
+    "demo": "node scripts/serve.js",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test": "node --test test/",
+    "check": "node --check src/index.js && node --check src/geometry.js && node --check src/calendar.js && node --check src/render.js && node --check src/ring.js",
+    "publish:npm": "npm publish --access public",
+    "prepublishOnly": "npm run check && npm test"
+  },
+  "keywords": [
+    "calendar",
+    "date-picker",
+    "circular",
+    "wheel",
+    "dial",
+    "custom-element-free",
+    "vanilla-js",
+    "no-dependencies"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bautes/circular-dial-calendar.git"
+  },
+  "homepage": "https://github.com/bautes/circular-dial-calendar#readme",
+  "bugs": "https://github.com/bautes/circular-dial-calendar/issues",
+  "devDependencies": {
+    "@storybook/addon-docs": "^11.0.3",
+    "@storybook/html-vite": "^11.0.3",
+    "storybook": "^11.0.3",
+    "vite": "^8.4.1"
+  }
+}

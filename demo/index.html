@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>circular-dial-calendar · safe-dial date picker</title>
+    <link rel="stylesheet" href="../src/styles.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="head">
+        <h1>Circular dial calendar</h1>
+        <p>
+          Four concentric wheels &mdash; days outside, years innermost &mdash; cloned from
+          <a href="https://gist.github.com/yuezk/215867271e9c564ea4ab">yuezk&rsquo;s circular date picker</a>
+          and rebuilt as a dependency-free package. Grab a ring and turn it like a safe dial &mdash;
+          the box on the left shows the date sitting under the marker, and the year dial
+          keeps counting because it is a window, not a list.
+        </p>
+      </header>
+
+      <section class="board">
+        <div id="dial" class="dial-host"></div>
+      </section>
+
+      <section class="controls">
+        <label class="field">
+          <span>setDate()</span>
+          <input id="date-input" type="date" />
+        </label>
+        <button id="apply" type="button">apply</button>
+        <button id="today" type="button">today</button>
+        <button id="nudge-day" type="button" title="spin one sector">day +1</button>
+        <button id="spin-year" type="button" title="give the year ring a hard flick">flick year</button>
+        <label class="field field-check">
+          <input id="readonly" type="checkbox" />
+          <span>readOnly</span>
+        </label>
+        <label class="field field-check">
+          <input id="weekday-ring" type="checkbox" checked />
+          <span>weekday ring</span>
+        </label>
+        <label class="field field-check">
+          <input id="readout" type="checkbox" checked />
+          <span>readout box</span>
+        </label>
+        <label class="field field-check">
+          <input id="listen-document" type="checkbox" checked />
+          <span>log events from <code>document</code></span>
+        </label>
+      </section>
+
+      <section class="feed">
+        <h2>Event stream</h2>
+        <p class="hint">
+          <code>cc:tick</code> fires once for every sector that crosses into the box.
+          <code>cc:change</code> fires when the dial settles on a new date.
+        </p>
+        <ul id="log" class="log" aria-live="off"></ul>
+      </section>
+    </main>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

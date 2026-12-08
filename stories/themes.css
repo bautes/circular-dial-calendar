@@ -1,0 +1,157 @@
+/* Story palettes — NOT part of the package.
+
+   `src/styles.css` ships the tokens; this file is one worked example of overriding
+   them, which is the path a consumer takes too: declarations land on the `.cc`
+   element, because a custom property declared there beats anything inherited from
+   an ancestor. The `data-theme` attribute sits on the card so the chrome can follow
+   the palette, and the token block targets the dial inside it.
+
+   These are hand-picked approximations in the style of each brand, not official
+   brand assets, and they deliberately have four different shapes: a grayscale, a
+   single-hue family, four independent brand colours, and a warm-to-violet sweep.
+*/
+
+/* --- the card ------------------------------------------------------------- */
+
+/* `100vw`, not `100%`: Storybook's centered layout makes the story a shrink-to-fit
+   flex item, so a percentage here would resolve against an indefinite width and the
+   grid would collapse to one column of whatever a card wants to be. */
+.sb-palettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+  gap: 20px;
+  width: min(1320px, calc(100vw - 20px));
+}
+
+.sb-palette {
+  margin: 0;
+  padding: 16px 18px 18px;
+  border: 1px solid var(--sb-card-line, rgb(147 112 219 / 0.22));
+  border-radius: 18px;
+  background: var(--sb-card, #fff);
+  color: var(--sb-card-ink, #2b2340);
+  overflow-x: auto; /* a dial that does not fit its column scrolls rather than spills */
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.sb-palette figcaption {
+  font: 700 12px/1.4 ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sb-palette figcaption small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  opacity: 0.66;
+}
+
+/* the tokens this palette set, read back off the mounted dial */
+.sb-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 10px 0 6px;
+  font: 11px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  opacity: 0.8;
+}
+
+.sb-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sb-swatch i {
+  width: 13px;
+  height: 13px;
+  border-radius: 4px;
+  border: 1px solid rgb(0 0 0 / 0.16);
+}
+
+/* --- Apple: system greys, one blue --------------------------------------- */
+
+.sb-palette[data-theme="apple"] {
+  --sb-card: #fff;
+  --sb-card-ink: #1d1d1f;
+  --sb-card-line: rgb(120 120 128 / 0.24);
+}
+
+.sb-palette[data-theme="apple"] .cc {
+  --cc-ink: #1d1d1f;
+  --cc-accent: #0071e3;
+  --cc-surface: #fff;
+  --cc-panel: #f5f5f7;
+  --cc-panel-deep: #e8e8ed;
+  --cc-sector-day: #78787d;
+  --cc-sector-month: #8e8e93;
+  --cc-sector-weekday: #a4a4a9;
+  --cc-sector-year: #babac0;
+}
+
+/* --- Windows: Fluent, one blue family ------------------------------------ */
+
+.sb-palette[data-theme="windows"] {
+  --sb-card: #f9f9f9;
+  --sb-card-ink: #1b1b1b;
+  --sb-card-line: rgb(0 0 0 / 0.12);
+}
+
+.sb-palette[data-theme="windows"] .cc {
+  --cc-ink: #1b1b1b;
+  --cc-accent: #0067c0;
+  --cc-surface: #fefefe;
+  --cc-panel: #f3f8fd;
+  --cc-panel-deep: #e5f0fa;
+  --cc-sector-day: #5da1de;
+  --cc-sector-month: #74b1e8;
+  --cc-sector-weekday: #8ec2f0;
+  --cc-sector-year: #a9d0f5;
+}
+
+/* --- Chrome: the four brand colours, outer red inward like the logo ------- */
+
+/* `--cc-accent` paints the pill the aligned date sits in, with `--cc-on-accent`
+   text on it at 10.5–13px, so it has to clear 4.5:1 against white. Google's link
+   blue #1a73e8 lands at 4.51; Blue 700 #1967d2 is the same hue at 5.37. */
+
+.sb-palette[data-theme="chrome"] {
+  --sb-card: #fff;
+  --sb-card-ink: #202124;
+  --sb-card-line: rgb(32 33 36 / 0.14);
+}
+
+.sb-palette[data-theme="chrome"] .cc {
+  --cc-ink: #202124;
+  --cc-accent: #1967d2;
+  --cc-surface: #fff;
+  --cc-panel: #f8f9fa;
+  --cc-panel-deep: #e8eaed;
+  --cc-sector-day: #ea4335;
+  --cc-sector-month: #fbbc05;
+  --cc-sector-weekday: #34a853;
+  --cc-sector-year: #4285f4;
+}
+
+/* --- Firefox: warm orange through red into violet ------------------------ */
+
+.sb-palette[data-theme="firefox"] {
+  --sb-card: #fffdf9;
+  --sb-card-ink: #1f1c2b;
+  --sb-card-line: rgb(255 113 56 / 0.28);
+}
+
+.sb-palette[data-theme="firefox"] .cc {
+  --cc-ink: #1f1c2b;
+  --cc-accent: #d70022; /* Photon red 60: #e22850 is 4.51 against white */
+  --cc-surface: #fffefb;
+  --cc-panel: #fff4e0;
+  --cc-panel-deep: #ffe4dd;
+  --cc-sector-day: #ff9400;
+  --cc-sector-month: #ff6a13;
+  --cc-sector-weekday: #e22850;
+  --cc-sector-year: #9059ff;
+}

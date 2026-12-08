@@ -1,0 +1,8 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+*.local
+coverage/
+.dist/
+storybook-static/
+.qoder/settings.local.json

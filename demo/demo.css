@@ -1,0 +1,194 @@
+:root {
+  --ink: #241d38;
+  --hairline: rgb(147 112 219 / 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 24px 72px;
+  font: 15px/1.6 ui-sans-serif, system-ui, "Segoe UI", arial, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1000px 600px at 12% -10%, #efe9fb, transparent 70%),
+    radial-gradient(900px 500px at 100% 0%, #e7f0fb, transparent 65%),
+    #faf9fd;
+}
+
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.head h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+}
+
+.head p {
+  max-width: 68ch;
+  margin: 0 0 28px;
+  color: rgb(36 29 56 / 0.72);
+}
+
+.head a {
+  color: rgb(114 74 190);
+}
+
+.board {
+  display: block;
+  padding: 28px 8px;
+  border: 1px solid var(--hairline);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 60px -40px rgb(36 29 56 / 0.45);
+  overflow: auto;
+}
+
+/* the component owns the display of its host element, and sizes the dial to this
+   element's width — so the host is fluid, never shrink-wrapped around the dial */
+.dial-host {
+  width: min(980px, 100%);
+  margin-inline: auto;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px 14px;
+  margin: 22px 0 8px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(36 29 56 / 0.6);
+}
+
+.field input[type="date"] {
+  padding: 7px 9px;
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: inherit;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.field-check {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 7px;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 13px;
+}
+
+button {
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: rgb(147 112 219 / 0.6);
+  background: #f8f5ff;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.feed {
+  margin-top: 26px;
+}
+
+.feed h2 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(36 29 56 / 0.65);
+}
+
+.hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: rgb(36 29 56 / 0.6);
+}
+
+.log {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.log-row {
+  display: grid;
+  grid-template-columns: 74px 84px 1fr;
+  gap: 10px;
+  padding: 8px 14px;
+  font-size: 13px;
+  background: #fff;
+  border-bottom: 1px solid rgb(36 29 56 / 0.06);
+}
+
+.log-row b {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  align-self: center;
+}
+
+.log-row i {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: rgb(36 29 56 / 0.45);
+}
+
+.log-tick b {
+  color: rgb(147 112 219);
+}
+
+.log-change b {
+  color: rgb(24 130 105);
+}
+
+.log-ready b {
+  color: rgb(36 29 56 / 0.5);
+}
+
+.log-change {
+  background: rgb(24 130 105 / 0.05);
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  background: rgb(147 112 219 / 0.1);
+  padding: 1px 5px;
+  border-radius: 6px;
+}
