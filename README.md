@@ -4,6 +4,8 @@ Concentric CSS date wheels you turn like the dial of a safe. A rebuild of
 [yuezk's "A Circular Date Picker" gist](https://gist.github.com/yuezk/215867271e9c564ea4ab)
 (the CodePen is [here](http://codepen.io/yuezk/pen/pvbGrX)) as a dependency-free npm package.
 
+![Flick the day ring; momentum carries it, then the spring parks the nearest sector](https://raw.githubusercontent.com/bautes/circular-dial-calendar/HEAD/docs/preview-day-flick.gif)
+
 Same four rings as the original, read from the outside in — **day · month · weekday · year** — so the
 31-sector day dial gets the widest band and the years sit innermost. Four things are different:
 
@@ -147,6 +149,8 @@ dial.destroy();
 * **Scroll wheel** over a ring — one sector per notch.
 * **Focus a ring** and use `←` `→` (or `↑` `↓`), `PageUp` / `PageDown`, `Home` / `End`.
 
+![Tap a sector and the ring turns to it by the shortest way round, ticking everything in between](https://raw.githubusercontent.com/bautes/circular-dial-calendar/HEAD/docs/preview-tap-sector.gif)
+
 The weekday ring is derived: it is never turned by hand, it follows the date and is the only ring
 with a CSS transition. `weekdayRing: false` (or `dial.setWeekdayRing(false)`) takes it out and the
 day, month and year bands spread to fill the dial.
@@ -168,6 +172,8 @@ where `crossedIndices()` reports sector indices; the year ring reads the former,
 counts 17 years rather than cycling through the same dozen. Nothing stops at an edge any more: the day
 dial rolls out of December into next year, and the year dial rolls out of the window into a new one.
 `setDate()` jumps to any year, near or far, and the window slides with it.
+
+![Wind the year dial a full turn back and three sectors on: it keeps counting past its own seam](https://raw.githubusercontent.com/bautes/circular-dial-calendar/HEAD/docs/preview-year-window.gif)
 
 ## How the wheel is built
 
@@ -259,6 +265,8 @@ declarations on the `.cc` inside a card — and the **Styles** section in Storyb
 palette and four side by side. The `data-theme` attribute those cards carry is story chrome; the package
 has no theme names and no API for them.
 
+![Re-declaring the ten tokens repaints every band; no ring is rebuilt](https://raw.githubusercontent.com/bautes/circular-dial-calendar/HEAD/docs/preview-themes.gif)
+
 Because the colours are CSS, the sector gradient that `src/render.js` writes as an inline style names no
 colour of its own: every stop is `color-mix(in oklab, var(--cc-ring-color) N%, var(--cc-surface))`, and
 CSS resolves it per band — `--cc-ring-color` comes from the matching `--cc-sector-*` through a
@@ -277,6 +285,7 @@ src/ring.js       one ring: pointer drag, momentum, detent spring
 src/index.js      CircularCalendar: state, events, public API
 src/styles.css    the look; every size and colour comes from a custom property
 demo/             the page from `npm run demo`
+docs/             the four README previews, as GIFs
 stories/          Storybook stories: option controls, event capture, brand palettes
 stories/themes.css  the palettes — the tokens overridden, the way a consumer does it
 .storybook/       Storybook config, and the styles for the story chrome
@@ -293,5 +302,8 @@ are mixed with `color-mix()`, which sets the floor: without it the dial still la
 
 * Published on npm as `circular-dial-calendar`, unscoped; `src/` is the whole runtime and there is
   nothing to build before it works.
+* The `docs/` previews are screen captures of `npm run demo`. The grey halo is a cursor marker added
+  for the capture — the live page draws no pointer overlay — and the weekday band steps instead of
+  gliding, because the capture stream catches its composited layer out of step with the wheel.
 * Dates are handled in local time throughout; no UTC shifting, no timezone surprises at midnight.
 * MIT, like the gist it came from.
